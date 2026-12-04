@@ -1,0 +1,20 @@
+LoanSetu - Windows install fix
+
+The previous package used better-sqlite3 11.x, which does not provide a prebuilt binary for Node.js 24. This version upgrades it to 12.11.1, which supports Node.js 24 prebuilt binaries.
+
+If you already tried npm install and it left a partial node_modules folder:
+1. Stop any running Node/Vite/LoanSetu terminal with Ctrl+C.
+2. Close any terminal or editor process that may be using this project's node_modules folder.
+3. In PowerShell, from the LoanSetu root folder, run:
+
+   Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+   Remove-Item -Recurse -Force client/node_modules -ErrorAction SilentlyContinue
+   Remove-Item -Recurse -Force server/node_modules -ErrorAction SilentlyContinue
+   Remove-Item -Force package-lock.json -ErrorAction SilentlyContinue
+
+4. Run:
+
+   npm install
+   npm run dev
+
+Node.js 24.12.0 is suitable for this updated dependency. The EPERM cleanup messages are usually caused by files being held open by another process; stop those processes before removing node_modules.

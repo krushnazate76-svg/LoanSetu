@@ -1,0 +1,5 @@
+num=input("Enter a number:")
+counter=0
+while i<len(num):
+      num = num // 10
+      counter += 1
