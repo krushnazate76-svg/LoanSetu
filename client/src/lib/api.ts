@@ -2,7 +2,7 @@ export const api=async(path:string,options:RequestInit={})=>{
   const token=localStorage.getItem('ls_token');
   let res:Response;
   try{
-    res=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{ }),...(options.headers||{})}});
+    res=await fetch((import.meta.env.API_BASE_URL || '/api') + path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{ }),...(options.headers||{})}});
   }catch{
     throw new Error('Cannot reach the LoanSetu API. Start the backend with `npm run dev` from the main LoanSetu folder, then refresh this page.');
   }
